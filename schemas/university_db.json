@@ -1,0 +1,62 @@
+{
+  "database_name": "university_db",
+  "description": "A sample university database for students, courses, instructors, and enrollments.",
+  "tables": {
+    "students": {
+      "aliases": ["student", "learners", "learner"],
+      "columns": {
+        "id": ["student id", "id"],
+        "name": ["student name", "name"],
+        "department": ["department", "branch"],
+        "year_level": ["year", "year level", "semester year"]
+      }
+    },
+    "instructors": {
+      "aliases": ["instructor", "teacher", "professor", "faculty"],
+      "columns": {
+        "id": ["instructor id", "id"],
+        "name": ["instructor name", "teacher name", "name"],
+        "department": ["department", "branch"]
+      }
+    },
+    "courses": {
+      "aliases": ["course", "subject", "subjects"],
+      "columns": {
+        "id": ["course id", "id"],
+        "title": ["course title", "title", "course name"],
+        "department": ["department", "branch"],
+        "instructor_id": ["instructor id", "teacher id"]
+      }
+    },
+    "enrollments": {
+      "aliases": ["enrollment", "registrations", "registration"],
+      "columns": {
+        "id": ["enrollment id", "id"],
+        "student_id": ["student id"],
+        "course_id": ["course id"],
+        "semester": ["semester", "term"],
+        "grade": ["grade", "score"]
+      }
+    }
+  },
+  "relationships": [
+    {
+      "from_table": "courses",
+      "from_column": "instructor_id",
+      "to_table": "instructors",
+      "to_column": "id"
+    },
+    {
+      "from_table": "enrollments",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "id"
+    },
+    {
+      "from_table": "enrollments",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "id"
+    }
+  ]
+}

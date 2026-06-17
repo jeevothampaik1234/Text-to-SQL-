@@ -1,0 +1,61 @@
+{
+  "database_name": "library_db",
+  "description": "A sample library database for members, books, authors, and loans.",
+  "tables": {
+    "members": {
+      "aliases": ["member", "reader", "readers"],
+      "columns": {
+        "id": ["member id", "id"],
+        "name": ["member name", "name"],
+        "city": ["city", "location"]
+      }
+    },
+    "authors": {
+      "aliases": ["author", "writers", "writer"],
+      "columns": {
+        "id": ["author id", "id"],
+        "name": ["author name", "name"],
+        "country": ["country", "nation"]
+      }
+    },
+    "books": {
+      "aliases": ["book", "books", "titles", "title"],
+      "columns": {
+        "id": ["book id", "id"],
+        "title": ["book title", "title", "name"],
+        "author_id": ["author id"],
+        "genre": ["genre", "category"]
+      }
+    },
+    "loans": {
+      "aliases": ["loan", "borrowings", "borrowing", "issues"],
+      "columns": {
+        "id": ["loan id", "id"],
+        "member_id": ["member id"],
+        "book_id": ["book id"],
+        "loan_date": ["loan date", "borrow date"],
+        "return_date": ["return date"]
+      }
+    }
+  },
+  "relationships": [
+    {
+      "from_table": "books",
+      "from_column": "author_id",
+      "to_table": "authors",
+      "to_column": "id"
+    },
+    {
+      "from_table": "loans",
+      "from_column": "member_id",
+      "to_table": "members",
+      "to_column": "id"
+    },
+    {
+      "from_table": "loans",
+      "from_column": "book_id",
+      "to_table": "books",
+      "to_column": "id"
+    }
+  ]
+}

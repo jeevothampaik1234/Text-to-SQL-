@@ -1,0 +1,67 @@
+{
+  "database_name": "shop_db",
+  "description": "A sample ecommerce database for customers, orders, products, and order line items.",
+  "tables": {
+    "customers": {
+      "aliases": ["customer", "clients", "client", "buyers", "buyer"],
+      "columns": {
+        "id": ["customer id", "id"],
+        "name": ["customer name", "name"],
+        "email": ["email", "mail"],
+        "city": ["city", "location"],
+        "country": ["country", "nation"],
+        "signup_date": ["signup date", "registered date", "joined date"]
+      }
+    },
+    "orders": {
+      "aliases": ["order", "purchases", "purchase", "sales"],
+      "columns": {
+        "id": ["order id", "id"],
+        "customer_id": ["customer id", "buyer id"],
+        "status": ["status", "state"],
+        "amount": ["amount", "total", "price", "value"],
+        "order_date": ["order date", "date", "purchase date"]
+      }
+    },
+    "products": {
+      "aliases": ["product", "items", "item", "goods"],
+      "columns": {
+        "id": ["product id", "id"],
+        "name": ["product name", "name"],
+        "category": ["category", "type"],
+        "price": ["price", "cost", "amount"],
+        "stock": ["stock", "inventory", "quantity"]
+      }
+    },
+    "order_items": {
+      "aliases": ["order item", "order items", "line item", "line items", "cart items"],
+      "columns": {
+        "id": ["order item id", "line item id", "id"],
+        "order_id": ["order id"],
+        "product_id": ["product id"],
+        "quantity": ["quantity", "qty", "units"],
+        "unit_price": ["unit price", "item price", "line price"]
+      }
+    }
+  },
+  "relationships": [
+    {
+      "from_table": "orders",
+      "from_column": "customer_id",
+      "to_table": "customers",
+      "to_column": "id"
+    },
+    {
+      "from_table": "order_items",
+      "from_column": "order_id",
+      "to_table": "orders",
+      "to_column": "id"
+    },
+    {
+      "from_table": "order_items",
+      "from_column": "product_id",
+      "to_table": "products",
+      "to_column": "id"
+    }
+  ]
+}
